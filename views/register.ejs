@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+
+<section class="auth">
+  <h2>Register</h2>
+  <% if (typeof error !== 'undefined') { %>
+    <div class="error"><%= error %></div>
+  <% } %>
+  <form id="registerForm" method="POST" action="/auth/register">
+    <label>Name: <input type="text" name="name" required></label>
+    <label>Email: <input type="email" name="email" required></label>
+    <label>Password: <input type="password" name="password" required minlength="4"></label>
+    <button type="submit">Register</button>
+  </form>
+</section>
+
+<script src="/js/validation.js"></script>
+
+<%- include('partials/footer') %>

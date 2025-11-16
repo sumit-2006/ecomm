@@ -1,0 +1,16 @@
+
+<header class="site-header">
+  <div class="brand"><a href="/">MiniEcom</a></div>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/cart">Cart (<%= (cart && cart.items.length) || 0 %>)</a>
+    <% if (!user) { %>
+      <a href="/auth/login">Login</a>
+      <a href="/auth/register">Register</a>
+    <% } else { %>
+      <span>Welcome, <%= user.name %></span>
+      <a href="/auth/logout">Logout</a>
+    <% } %>
+  </nav>
+</header>
+

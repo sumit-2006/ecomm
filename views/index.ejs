@@ -1,0 +1,20 @@
+<%- include('partials/header') %>
+
+<section class="products">
+  <% products.forEach(p => { %>
+    <article class="product-card">
+      <a href="/product/<%= p.id %>">
+        <img src="<%= p.image %>" alt="<%= p.name %>" />
+      </a>
+      <h3><%= p.name %></h3>
+      <p>₹<%= p.price %></p>
+      <button class="add-btn" data-id="<%= p.id %>">Add to Cart</button>
+    </article>
+  <% }) %>
+</section>
+
+<!-- scripts -->
+<script src="/js/validation.js"></script>
+<script src="/js/cart.js"></script>
+
+<%- include('partials/footer') %>

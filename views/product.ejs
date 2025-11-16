@@ -1,0 +1,21 @@
+<%- include('partials/header') %>
+
+<section class="product-detail">
+  <img src="<%= product.image %>" alt="<%= product.name %>">
+  <div class="info">
+    <h2><%= product.name %></h2>
+    <p><%= product.description %></p>
+    <p class="price">₹<%= product.price %></p>
+
+    <form id="addForm">
+      <label>Quantity: <input type="number" name="qty" value="1" min="1"></label>
+      <input type="hidden" name="productId" value="<%= product.id %>">
+      <button type="submit">Add to Cart</button>
+    </form>
+  </div>
+</section>
+
+<script src="/js/validation.js"></script>
+<script src="/js/cart.js"></script>
+
+<%- include('partials/footer') %>
